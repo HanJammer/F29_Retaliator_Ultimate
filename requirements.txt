@@ -1,0 +1,7 @@
+numpy
+Pillow
+fastapi
+uvicorn
+pydantic
+pywebview
+capstone

@@ -1,0 +1,12 @@
+# your game files and FM Towns CD image (only the instructions are in the repository)
+game/*
+!game/README.txt
+fmtowns/*
+!fmtowns/README.txt
+# built game copy, editor mods you keep here
+work/
+python/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<!-- ----------------------------------------------------------------------- -->
+<!-- F-29 Retaliator Ultimate, Han Jammer, Rusty Bits 2026                   -->
+<!-- ----------------------------------------------------------------------- -->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F-29 Editor</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="logo"><span class="logo-f">F-29</span> <span class="logo-e">EDITOR</span></div>
+  <form id="open-form" class="open">
+    <label for="game-path" data-i18n="game_dir"></label>
+    <input id="game-path" type="text" spellcheck="false" autocomplete="off">
+    <button type="button" id="browse" hidden data-i18n="browse"></button>
+    <button type="submit" class="primary" data-i18n="open"></button>
+  </form>
+  <div class="game-info" id="game-info"></div>
+  <span class="mod-badge" id="mod-badge" hidden></span>
+  <button type="button" id="mod-create" hidden data-i18n="mod_create"></button>
+  <div class="lang">
+    <button type="button" data-lang="pl">PL</button><button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="side">
+    <div class="side-head"><span data-i18n="resources"></span>
+      <label class="check grp"><input id="res-grouped" type="checkbox"> <span data-i18n="group_by_content"></span></label></div>
+    <div class="res-list" id="res-list" tabindex="0"></div>
+    <div class="side-foot" data-i18n="list_hint"></div>
+  </aside>
+
+  <section class="view" id="view">
+    <div class="empty" id="empty" data-i18n="no_game_hint"></div>
+
+    <div id="texts-view" hidden>
+      <div class="res-head">
+        <h1>X.EXE</h1>
+        <div class="res-meta" data-i18n="texts_meta"></div>
+      </div>
+      <div class="controls">
+        <label><span data-i18n="texts_find"></span> <input id="tx-find" type="search"></label>
+        <label><span data-i18n="texts_show"></span>
+          <select id="tx-kind">
+            <option value="" data-i18n="texts_all"></option>
+            <option value="screen" data-i18n="texts_screens"></option>
+            <option value="list" data-i18n="texts_lists"></option>
+            <option value="word" data-i18n="texts_words"></option>
+          </select>
+        </label>
+        <span class="muted" id="tx-info"></span>
+      </div>
+      <div class="img-info" data-i18n="texts_hint"></div>
+      <div class="tx-list" id="tx-list"></div>
+    </div>
+
+    <div id="missions-view" hidden>
+      <div class="res-head">
+        <h1 data-i18n="missions_title"></h1>
+        <div class="res-meta" data-i18n="missions_meta"></div>
+      </div>
+      <div class="controls">
+        <label><span data-i18n="missions_theatre"></span>
+          <select id="mi-theatre"></select>
+        </label>
+        <label><span data-i18n="texts_find"></span> <input id="mi-find" type="search"></label>
+        <label class="check"><input id="mi-solid" type="checkbox"> <span data-i18n="missions_all"></span></label>
+        <button type="button" class="primary" id="mi-save" data-i18n="save" disabled></button>
+        <button type="button" id="mi-undo" data-i18n="missions_undo" disabled></button>
+        <span class="muted" id="mi-info"></span>
+      </div>
+      <div class="img-info" data-i18n="missions_hint"></div>
+      <div class="mi-list" id="mi-list"></div>
+    </div>
+
+    <div id="res-view" hidden>
+      <div class="res-head">
+        <h1 id="res-title"></h1>
+        <div class="res-meta" id="res-meta"></div>
+        <div class="res-actions">
+          <a class="btn" id="dl-bin" data-i18n="save_bin"></a>
+          <a class="btn" id="dl-rle" data-i18n="save_rle"></a>
+        </div>
+      </div>
+
+      <nav class="tabs">
+        <button type="button" data-tab="image" data-i18n="tab_image"></button>
+        <button type="button" data-tab="hex" data-i18n="tab_hex"></button>
+        <button type="button" data-tab="models" data-i18n="tab_models"></button>
+        <button type="button" data-tab="map" data-i18n="tab_map"></button>
+      </nav>
+
+      <div class="tab" id="tab-image">
+        <div class="views" id="views"></div>
+        <div class="controls">
+          <label><span data-i18n="mode"></span>
+            <select id="c-mode">
+              <option value="sheet" data-i18n="mode_sheet"></option>
+              <option value="planar" data-i18n="mode_planar"></option>
+              <option value="planes" data-i18n="mode_planes"></option>
+              <option value="words" data-i18n="mode_words"></option>
+              <option value="plane2" data-i18n="mode_plane2"></option>
+              <option value="nibble" data-i18n="mode_nibble"></option>
+              <option value="byte" data-i18n="mode_byte"></option>
+              <option value="mono" data-i18n="mode_mono"></option>
+            </select>
+          </label>
+          <label><span data-i18n="width"></span>
+            <input id="c-width" type="number" min="8" max="2048" step="8">
+          </label>
+          <div class="presets" id="w-presets"></div>
+          <label><span data-i18n="offset"></span>
+            <input id="c-offset" type="number" min="0" step="1">
+          </label>
+          <div class="nudge">
+            <button type="button" data-nudge="-row" data-i18n-title="row_up">&uarr;</button>
+            <button type="button" data-nudge="+row" data-i18n-title="row_down">&darr;</button>
+            <button type="button" data-nudge="-1" data-i18n-title="byte_back">&minus;1</button>
+            <button type="button" data-nudge="+1" data-i18n-title="byte_fwd">+1</button>
+          </div>
+          <label><span data-i18n="height"></span>
+            <input id="c-height" type="number" min="0" step="1">
+          </label>
+          <label><span data-i18n="palette"></span>
+            <select id="c-pal"></select>
+          </label>
+          <label class="check"><input id="c-ega" type="checkbox"> <span data-i18n="ega"></span></label>
+          <label><span data-i18n="zoom"></span>
+            <select id="c-zoom"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+          </label>
+          <button type="button" id="pal-gallery-btn" data-i18n="pick_palette"></button>
+          <a class="btn" id="dl-png" data-i18n="save_png"></a>
+          <button type="button" id="ul-png" hidden data-i18n="load_png"></button>
+          <input type="file" id="ul-file" accept="image/png" hidden>
+        </div>
+        <div class="swatches" id="swatches"></div>
+        <input type="color" id="pal-color" hidden>
+        <div class="gallery" id="gallery" hidden></div>
+        <div class="canvas">
+          <img id="img" alt="">
+        </div>
+        <div class="img-info" id="img-info"></div>
+      </div>
+
+      <div class="tab" id="tab-models" hidden>
+        <div class="m3d">
+          <div class="m-side">
+            <div class="m-list-opts">
+              <label class="check"><input id="m-alpha" type="checkbox"> <span data-i18n="model_sort_alpha"></span></label>
+              <label class="check"><input id="m-group" type="checkbox"> <span data-i18n="model_group"></span></label>
+            </div>
+            <div class="m-list" id="m-list" tabindex="0"></div>
+          </div>
+          <div class="splitter" id="m-split"></div>
+          <div class="m-main">
+            <div class="controls">
+              <label><span data-i18n="palette"></span> <select id="m-pal" class="pal-select"></select></label>
+              <label><span data-i18n="part"></span> <select id="m-part"></select></label>
+              <label class="check"><input id="m-wire" type="checkbox"> <span data-i18n="wireframe"></span></label>
+              <label class="check"><input id="m-flip" type="checkbox"> <span data-i18n="flip_y"></span></label>
+              <label class="check"><input id="m-verts" type="checkbox"> <span data-i18n="show_verts"></span></label>
+              <label class="check"><input id="m-cull" type="checkbox" checked> <span data-i18n="cull_back"></span></label>
+              <button type="button" id="m-reset" data-i18n="reset_view"></button>
+              <a class="btn" id="m-obj-dl" data-i18n="save_obj"></a>
+              <button type="button" id="m-obj-ul" data-i18n="load_obj"></button>
+              <input type="file" id="m-obj-file" accept=".obj" hidden>
+              <button type="button" id="m-fc-btn" data-i18n="face_colours"></button>
+            </div>
+            <div class="fc-panel" id="m-fc-panel" hidden>
+              <div class="fc-grid" id="m-fc-grid"></div>
+              <button type="button" id="m-fc-save" class="mod-only" hidden data-i18n="save"></button>
+              <span class="img-info" data-i18n="fc_hint"></span>
+            </div>
+            <div class="m-name-row"><span data-i18n="model_name"></span> <input id="m-name" type="text" maxlength="40"></div>
+            <div class="cv-box" id="m-box"><canvas id="m-canvas" width="720" height="480"></canvas></div>
+            <div class="img-info" id="m-info"></div>
+            <pre class="hex small" id="m-detail"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab" id="tab-map" hidden>
+        <div class="controls">
+          <label><span data-i18n="background"></span> <select id="p-bg"></select></label>
+          <label><span data-i18n="palette"></span> <select id="p-pal" class="pal-select"></select></label>
+          <span class="seg"><button type="button" id="p-2d" data-i18n="map_2d"></button><button type="button" id="p-3d" data-i18n="map_3d"></button></span>
+          <button type="button" id="p-home" data-i18n="map_home"></button>
+          <label class="check"><input id="p-ground" type="checkbox"> <span data-i18n="map_ground"></span></label>
+        </div>
+        <div class="img-info" id="p-hint"></div>
+        <div class="map-wrap">
+          <div class="cv-box" id="p-box"><canvas id="p-canvas" width="640" height="640"></canvas></div>
+          <div class="map-side" id="p-side">
+            <div class="p-obj" id="p-obj" hidden>
+              <canvas id="p-thumb" width="240" height="180"></canvas>
+              <div class="p-obj-text">
+                <div class="p-obj-name" id="p-obj-name"></div>
+                <div class="img-info" id="p-obj-meta"></div>
+                <div class="p-obj-buttons">
+                  <button type="button" id="p-show-model" data-i18n="obj_show_model"></button>
+                  <button type="button" id="p-next" data-i18n="obj_next"></button>
+                  <button type="button" id="p-centre" data-i18n="obj_centre"></button>
+                  <button type="button" id="p-set-type" hidden></button>
+                </div>
+              </div>
+            </div>
+            <div class="img-info" id="p-info"></div>
+            <div class="img-info" id="p-budget"></div>
+            <div class="img-info" id="p-hover"></div>
+            <div class="p-show">
+              <div class="legend-title"><span data-i18n="map_tree"></span>
+                <span data-i18n="missions"></span>:
+                <button type="button" class="small" id="p-m-all" data-i18n="group_all"></button><button type="button" class="small" id="p-m-none" data-i18n="bg_none"></button></div>
+              <div class="p-tree" id="p-tree"></div>
+            </div>
+            <div class="p-edit" id="p-edit" hidden>
+              <div class="img-info" id="p-sel"></div>
+              <label><span data-i18n="type"></span> <input id="p-t" type="number" min="0" max="254"></label>
+              <label>X <input id="p-x" type="number" min="-32768" max="32767"></label>
+              <label>Y <input id="p-y" type="number" min="-32768" max="32767"></label>
+              <label>Z <input id="p-z" type="number" min="-32768" max="32767"></label>
+              <button type="button" id="p-save" class="mod-only" hidden data-i18n="save"></button>
+              <button type="button" id="p-del" class="mod-only" hidden data-i18n="map_delete"></button>
+              <div class="img-info" data-i18n="map_edit_hint"></div>
+            </div>
+            <div class="p-addbox mod-only" id="p-addbox" hidden>
+              <div class="legend-title" data-i18n="map_add_title"></div>
+              <label><span data-i18n="map_add_group"></span> <select id="p-add-group"></select></label>
+              <button type="button" id="p-add" data-i18n="map_add"></button>
+              <div class="img-info" id="p-add-hint" data-i18n="map_add_hint"></div>
+            </div>
+            <div class="img-info" id="p-ro-hint" data-i18n="map_ro_hint"></div>
+          </div>
+          <div class="splitter" id="p-split"></div>
+          <div class="map-list" id="p-list">
+            <div class="legend" id="p-legend"></div>
+            <div class="img-info" data-i18n="obj_names_note"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab" id="tab-hex" hidden>
+        <div class="controls">
+          <label><span data-i18n="offset"></span>
+            <input id="h-offset" type="number" min="0" step="16">
+          </label>
+          <button type="button" id="h-prev">&larr;</button>
+          <button type="button" id="h-next">&rarr;</button>
+          <span class="muted" id="h-info"></span>
+        </div>
+        <pre class="hex" id="hex"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+<script src="js/model3d.js"></script>
+<script src="js/map3d.js"></script>
+<script src="js/mapview.js"></script>
+<script src="js/missions.js"></script>
+</body>
+</html>
