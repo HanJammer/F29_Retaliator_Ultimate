@@ -29,7 +29,7 @@ changed.
 1. **The PC (DOS) version of F29 Retaliator.** The patch knows both PC builds of `X.EXE` and stops with
    a message for anything else:
    * **v1**, `X.EXE` of 19.03.1991: the original 2 × 360K floppy release and the digital re-releases
-     (e.g. the one sold on Steam);
+     (e.g. the one sold [on Steam](https://store.steampowered.com/app/1302270/F29_Retaliator/));
    * **v2**, `X.EXE` of 05.04.1991: the 720K floppy release and the Ocean CD-ROM (1994/95).
 
    The copy protection of each release stays as it is. The original floppy releases want their key
@@ -198,6 +198,18 @@ DOSBox: put its files into `game\` and run `F29U.bat build`).
 
 The user interface is in English and Polish: switch with the PL / EN buttons in the top bar (the
 choice is remembered; the first start follows the system language).
+
+## Trivia: the Steam release is a crack
+
+`X.EXE` of the release sold [on Steam](https://store.steampowered.com/app/1302270/F29_Retaliator/) is not the
+original one, but the copy cracked in 1991 by INC (International Network of Crackers). The folder still
+has `READ1ST.INC` and a `RUNME.BAT` that ends with `INC '91`; it also tries to show the group's info file
+`INCFO.INC`, which is missing.
+
+The crack changes six bytes. One skips the check of the key disk. The other five make the question from
+the manual ("Which sector does this mission concern?") accept any answer: the game still asks, it just
+does not care what you type. Ocean's own CD release (1994) gets rid of the key disk by changing the very
+same byte. The patch does not touch these places.
 
 ## For developers
 
