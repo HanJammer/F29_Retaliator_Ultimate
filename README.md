@@ -143,6 +143,11 @@ private environment (`.venv` next to them) and to install the packages there (ne
 minute or two); your system Python is not changed. By hand: `python -m pip install -r requirements.txt`.
 The editor opens in the web browser when pywebview has no window toolkit to use.
 
+![F-29 Editor: graphics and palettes](docs/img/editor_title.png)
+![F-29 Editor: 3D models](docs/img/editor_model.png)
+![F-29 Editor: object placement in 3D](docs/img/editor_map3d.png)
+![F-29 Editor: missions](docs/img/editor_missions.png)
+
 It opens a game folder (`X.EXE`, `RETAL.00`, `RETAL.01` of any release, also the patched copy in
 `work\RETAL`) and lists every resource of the game:
 
